@@ -1,8 +1,10 @@
-import { decks, getDeckByID } from "./decks.js";
+import {fetchedDecks, getDeckByID } from "./decks.js";
 import { hexToString, removeColorClasses } from "./colors.js";
 import { renderCarouselView } from "./carousel.js?v=carousel-header-reset";
 import { renderDeckView } from "./deck.js?v=carousel-header-reset";
 import { generateModal } from "./modal.js";
+import { disableSubmitBtn, showError } from "./new-deck-view.js";
+import { getDecks, deleteDeck } from "./api.js";
 
 export const openModal = generateModal({
   modalEl: document.querySelector("#confirmation-modal"),
@@ -18,12 +20,15 @@ const carouselView = document.querySelector("#carousel-view");
 const notFoundView = document.querySelector("#not-found");
 const deckList = document.querySelector(".gallery__list");
 const deckTemplate = document.querySelector("#card-template");
+const newDeckView = document.querySelector("#new-deck-view");
+const aboutView = document.querySelector("#about");
+
 
 function createDeckEl(card) {
   const deckElement = deckTemplate.content.firstElementChild.cloneNode(true);
   const link = deckElement.querySelector(".card__link");
 
-  link.href = `#deck/${card.id}`;
+  link.href = `#deck/${card._id}`;
   link.textContent = card.name;
 
   const countEl = deckElement.querySelector(".card__count");
@@ -36,19 +41,41 @@ function createDeckEl(card) {
   deckElement
     .querySelector(".card__btn_type_delete")
     .addEventListener("click", () => openModal(function () {
-      deckElement.remove();
+      deleteDeck(card._id).then(() => {
+        const deckIndex = fetchedDecks.findIndex((deck) => deck._id ===card._id);
+        fetchedDecks.splice(deckIndex, 1);
+        deckElement.remove();
+      })
+
+    .catch((err) => {
+       console.log(err);
+    });
     
     }));
 
   return deckElement;
-}
+ }
 
 function renderDeck(card) {
   const deckEl = createDeckEl(card);
   deckList.prepend(deckEl);
 }
 
-decks.forEach(renderDeck);
+document.addEventListener("DOMContentLoaded", () => {
+  getDecks()
+    .then((decks) => {
+      decks.forEach((deck) => {
+        renderDeck(deck);
+        fetchedDecks.push(deck);
+    });
+    })
+    .catch((err) => {
+      showError(err);
+    })
+    .finally(() => {
+      renderView();
+    });
+});
 
 function renderView() {
   const route = window.location.hash.slice(1);
@@ -63,6 +90,7 @@ function renderView() {
   const [view, deckId] = route.split("/");
   if (view === "deck" && deckId) {
     const deck = getDeckByID(deckId);
+    
     if (deck) {
       renderDeckView(deck);
       return;
@@ -78,18 +106,35 @@ function renderView() {
     }
   }
 
+  if (route === "new-deck-view") {
+  showView(newDeckView, "flex");
+  disableSubmitBtn();
+  return;
+}
+
+if (route === "about") {
+  showView(aboutView, "block");
+  return;
+}
+
   showView(notFoundView, "block");
+  
 }
 
 window.addEventListener("hashchange", renderView);
-renderView();
 
 
 export function showView(currentSection, display) {
-  const sections = [decksView, deckView, carouselView, notFoundView];
+  const sections = [decksView, deckView, carouselView, notFoundView, newDeckView, aboutView];
 
   sections.forEach((section) => {
     section.style.display = "none";
   });
   currentSection.style.display = display;
 }
+
+const newDeckBtn = document.querySelector("#home .gallery__new-card-btn")
+
+newDeckBtn.addEventListener("click", function () {
+ window.location.hash = "new-deck-view";
+});

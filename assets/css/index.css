@@ -124,6 +124,19 @@
   color: #1a1a1a;
 }
 
+.new-deck-view__btn:disabled{
+  opacity: 0.5;
+}
+
+.new-deck-view__btn:hover{
+  cursor: pointer;
+  background-color: lightblue;
+}
+
+.new-deck-view__btn:focus{
+  outline: 3px dashed green;
+}
+
 .card {
   box-sizing: border-box;
   display: flex;
@@ -397,6 +410,58 @@
   background: center / contain no-repeat;
   background-image: url("../images/flip.svg");
   content: "";
+}
+
+.new-deck-view__form {
+  border-radius: 12px;
+  border: 1px solid #1a1a1a;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.new-deck-view__color-input {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+}
+
+.new-deck-view__color-input:checked {
+  border: 2px solid rgb(0 0 0 / 0.2);
+}
+
+.new-deck-view__color-input:hover {
+  background-color:#bd1313;
+}
+
+.new-deck-view__color-input:focus {
+  outline: 3px dashed green;
+}
+
+.new-deck-view__color-input_color_green {
+  background-color: #64d583;
+}
+
+.new-deck-view__color-input_color_blue {
+  background-color: #91A8F9;
+}
+
+.new-deck-view__color-input_color_purple {
+  background-color: #AA8EF0;
+}
+
+.new-deck-view__color-input_color_pink {
+  background-color: #EE92D7;
+}
+
+.new-deck-view__color-input_color_orange {
+  background-color: #EE955E;
+}
+
+.new-deck-view__color-input_color_yellow {
+  background-color: #F5D770;
 }
 
 .footer__text {

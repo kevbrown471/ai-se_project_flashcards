@@ -46,7 +46,7 @@ export function renderCard(card, deckColor) {
 export function renderDeckView(deck) {
   const practiceBtn = document.querySelector(".gallery__practice-btn");
   practiceBtn.addEventListener("click", () => {
-  window.location.hash = `#carousel/${deck.id}`;
+  window.location.hash = `#carousel/${deck._id}`;
 });
   const title = deckView.querySelector(".gallery__title");
   title.textContent = deck.name;
