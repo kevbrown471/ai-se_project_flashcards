@@ -7,6 +7,9 @@ My first project in TripleTen's AI-Assisted Software Engineering program. Triple
 ### Flashcard experience
 
 - **Open Deck View:** Open a specific deck in a focused, full-page view and navigate its cards one at a time using the carousel.
+- **Create a Deck:** Click the new-deck button, choose a color, and enter a deck name and flashcards in the provided JSON format. After submission, the app creates the deck and opens it in Deck View.
+- **Error Modal:** Invalid JSON or incomplete deck details such as a missing color, invalid name, or cards that are not in an array trigger an error modal. The user sees a clear message explaining the issue and can close the modal to correct the form.
+- **Remote API:** The app fetches saved decks from the remote API when it loads and sends new deck names, colors, and flashcards to the API when a deck is created. This lets decks persist on the server rather than existing only in the current browser session.
 - **Confirmation Modal:** Confirm or cancel important actions, such as deleting a deck or card, to help prevent accidental changes.
 - **Responsive Design:** Browse decks and study flashcards on desktop, tablet, and mobile screens.
 
@@ -21,6 +24,7 @@ My first project in TripleTen's AI-Assisted Software Engineering program. Triple
 - HTML
 - CSS
 - JavaScript
+- JSDoc comments on named functions documenting their parameters and return values
 
 ## Deployed Site
 

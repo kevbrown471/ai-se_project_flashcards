@@ -98,10 +98,40 @@
                     >
                       <img src="./assets/images/delete.svg" alt="trash can" />
                     </button>
+
+                    <!-- Edit (update) button -->
+                  <button class="card__btn card__btn_type_edit" aria-label="Edit this card" type="button">
+                    <img src="./assets/images/pencil.svg" alt="edit icon"/>
+                  </button>
                   </div>
                 </div>
               </li>
             </template>
+            <template id="new-flashcard-template">
+  <div class="flashcard">
+    <div class="flashcard__front">
+      <input
+        class="flashcard__input flashcard__input_type_question"
+        type="text"
+        placeholder="Edit question"
+      />
+      <button class="flashcard__flip-btn">Flip</button>
+    </div>
+
+    <div class="flashcard__back card__back_hidden">
+      <input
+        class="flashcard__input flashcard__input_type_answer"
+        type="text"
+        placeholder="Edit answer"
+      />
+      <button class="flashcard__flip-btn">Flip</button>
+    </div>
+
+    <button class="flashcard__confirm-btn">
+      Save
+    </button>
+  </div>
+</template>
           </ul>
           <button
             class="gallery__new-card-btn gallery__new-card-btn_location_deck-view"
@@ -124,12 +154,21 @@
 
     <div class="modal" id="error-modal">
       <div class="modal__content">
-        <h2 class="modal__title">Error</h2>
+      
+        <h2 class="modal__title"> An Error has occurred</h2>
         <p class="modal__error"></p>
         <button class="modal__close" type="button" aria-label="Close">Dismiss</button>
+      
       </div>
     </div>
-
+    
+    <div id="new-card-modal" class="modal">
+     <div class="modal__container modal__container_card">
+        <p class="modal__error_type_card"></p>
+        <button class="modal__close_type_card" type="button" aria-label="Close">Dismiss</button> ...
+     </div>
+    </div>
+    
       <section id="carousel-view" class="carousel" hidden>
         <h2 class="carousel__title"></h2>
         <div class="carousel__grid">
@@ -178,8 +217,8 @@
        </pre>
       </section>
       <section class="new-deck-view" id="new-deck-view">
-        <h2 class="new-deck-view__title">New Deck</h2>
         <form class="new-deck-view__form" id="new-deck-form">
+          <h2 class="new-deck-view__title">New Deck</h2>
          <fieldset class="new-deck-view__color-picker">
           <legend class="new-deck-view__legend">Pick the deck color</legend>
           <label class="new-deck-view__color-label" for="green">
@@ -244,9 +283,9 @@
             />
           </label>
         </fieldset>
-        <label class="new-deck-view__textarea-label" for="deckJson">Comment:</label>
+        <label class="new-deck-view__textarea-label" for="deckJson">Write the JSON array of cards so that it matches this schema</label>
             <textarea class="new-deck-view__textarea" id="deckJson" name="deckJson" placeholder="Paste your deck JSON here"></textarea>
-            <button class="new-deck-view__btn" type="submit" disabled>Submit</button>
+            <button class="new-deck-view__btn" type="submit" disabled>Create the Deck</button>
         </form>
       </section>
     </main>
@@ -254,5 +293,7 @@
       <p class="footer__text">&copy;2026 Kevin Brown</p>
     </footer>
     <script type="module" src="./assets/js/index.js?v=carousel-header-reset"></script>
+    <script type="module" src="./assets/js/newcardmodal.js"></script>
   </body>
 </html>
+

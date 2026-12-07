@@ -71,3 +71,53 @@
 .modal__text {
   margin-top: 10px;
 }
+
+.modal__container_card {
+  width: 320px;
+  height: 195px;
+  gap: 10px;
+  display: flex; 
+  flex-direction: column;
+  color: black;
+  position: relative;
+}
+
+.modal__content{
+  position: relative;
+   background-color: #FFAEA5;
+   max-width: 320px;
+  height: 195px;
+  border-radius: 20px;
+}
+
+.modal__close_type_card {
+  width: 99px;
+  height: 46px;
+  opacity: 1;
+  gap: 10px;
+  left: 181px;
+  bottom: 20px;
+  position: absolute;
+}
+
+.new-card-view__error {
+  width: 280px;
+  height: 151px;
+  gap: 20px;
+}
+
+.modal__title {
+  width: 280px;
+  height: 24px;
+  font-family: Inter;
+  font-weight: 600;
+  font-style: Semi Bold;
+  font-size: 20px;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.modal__error_type_card {
+ width: 280px;
+ height: 51px;
+}

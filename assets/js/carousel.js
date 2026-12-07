@@ -1,6 +1,26 @@
 import { hexToString, removeColorClasses } from "./colors.js";
 import { showView } from "./index.js?v=carousel-header-reset";
 
+/**
+ * @typedef {Object} CarouselCard
+ * @property {string} question - Text displayed on the question side.
+ * @property {string} answer - Text displayed on the answer side.
+ */
+
+/**
+ * @typedef {Object} CarouselDeck
+ * @property {string} _id - Unique deck identifier.
+ * @property {string} name - Deck name.
+ * @property {string} color - Hex color used by the deck.
+ * @property {CarouselCard[]} cards - Flashcards in the deck.
+ */
+
+/**
+ * Renders a deck in carousel mode and binds its navigation controls.
+ *
+ * @param {CarouselDeck} deck - Deck containing its name, color, and cards.
+ * @returns {void}
+ */
 export function renderCarouselView(deck) {
   const carousel = document.querySelector("#carousel-view");
   const titleElement = carousel.querySelector(".carousel__title");
@@ -17,6 +37,11 @@ export function renderCarouselView(deck) {
   removeColorClasses(cardElement, "card__carousel_color_");
   cardElement.classList.add(`card__carousel_color_${colorName}`);
 
+  /**
+   * Updates the carousel text, position, controls, and card styling.
+   *
+   * @returns {void}
+   */
   function updateDisplay() {
     const currentCard = deck.cards[currentIndex];
     textElement.textContent = isFlipped
@@ -61,3 +86,5 @@ export function renderCarouselView(deck) {
   updateDisplay();
   showView(carousel, "flex");
 }
+
+

@@ -124,17 +124,35 @@
   color: #1a1a1a;
 }
 
-.new-deck-view__btn:disabled{
+.new-deck-view__btn:disabled {
   opacity: 0.5;
 }
 
-.new-deck-view__btn:hover{
+.new-deck-view__btn:hover {
   cursor: pointer;
   background-color: lightblue;
 }
 
-.new-deck-view__btn:focus{
+.new-deck-view__btn:focus {
   outline: 3px dashed green;
+}
+
+.card__btn_type_edit {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background-color: transparent;
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.card__btn_type_edit img {
+  width: 18px;
+  height: 18px;
+}
+
+.card__btn_type_edit:hover {
+  opacity: 1;
 }
 
 .card {
@@ -153,6 +171,10 @@
     1px -1px 2px 0px #00000040 inset,
     -1px 2px 2px 0px #ffffffb2 inset,
     0px 2px 8px 0px #0000001a;
+}
+
+.card__back_hidden {
+  display: none;
 }
 
 .card__content {
@@ -416,9 +438,40 @@
   border-radius: 12px;
   border: 1px solid #1a1a1a;
   padding: 20px;
+  width: 670px;
+  height: 514px;
+  gap: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.new-deck-view__title {
+  font-family: Inter;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+
+.new-deck-view__textarea {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 670px;
+  height: 266px;
+}
+
+.new-deck-view__btn{
+  width: 172px;
+  height: 44px;
+  border-radius: 8px;
+  padding: 12px 16px 14px 16px;
+  background-color:#1A1A1A ;
+  color: #FFFFFF;
+}
+
+.new-deck-view__btn:disabled{
+  opacity: 0.3;
 }
 
 .new-deck-view__color-input {
@@ -433,7 +486,7 @@
 }
 
 .new-deck-view__color-input:hover {
-  background-color:#bd1313;
+  background-color: #bd1313;
 }
 
 .new-deck-view__color-input:focus {
@@ -445,23 +498,23 @@
 }
 
 .new-deck-view__color-input_color_blue {
-  background-color: #91A8F9;
+  background-color: #91a8f9;
 }
 
 .new-deck-view__color-input_color_purple {
-  background-color: #AA8EF0;
+  background-color: #aa8ef0;
 }
 
 .new-deck-view__color-input_color_pink {
-  background-color: #EE92D7;
+  background-color: #ee92d7;
 }
 
 .new-deck-view__color-input_color_orange {
-  background-color: #EE955E;
+  background-color: #ee955e;
 }
 
 .new-deck-view__color-input_color_yellow {
-  background-color: #F5D770;
+  background-color: #f5d770;
 }
 
 .footer__text {
@@ -487,7 +540,6 @@
 .not-found__text {
   font-size: 18px;
 }
-
 
 @media (max-width: 640px) {
   .page {
@@ -549,7 +601,7 @@
     aspect-ratio: 353 / 205;
   }
 
-   .header {
+  .header {
     box-sizing: border-box;
     width: 100%;
     aspect-ratio: 393/64;
@@ -575,10 +627,10 @@
   .carousel__card-text {
     font-size: 32px;
   }
-  
- .header {
+
+  .header {
     padding-bottom: 20px;
- }
+  }
 
   .carousel__card_color_white .carousel__card-text {
     font-family: Inter, sans-serif;
