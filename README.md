@@ -26,6 +26,14 @@ My first project in TripleTen's AI-Assisted Software Engineering program. Triple
 - JavaScript
 - JSDoc comments on named functions documenting their parameters and return values
 
+## Commit Message Conventions
+
+Use the format `<type>: <short description>`. Common types include:
+
+- `feat` for a new feature, such as `feat: fetch and display saved decks`
+- `fix` for a bug fix, such as `fix: correct modal button wiring`
+- `docs` for documentation changes, such as `docs: describe project features`
+
 ## Deployed Site
 
 [View Triple Peak Library on GitHub Pages](https://kevbrown471.github.io/ai-se_project_flashcards/)

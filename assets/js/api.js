@@ -100,7 +100,7 @@ function deleteDeck(deckId) {
  * @returns {Promise<ApiCard>} Promise resolving to the created card.
  */
 export function createCard(deckId, question, answer) {
-  return request(`${baseUrl}/cards/${deckId}`, {
+  return request(`${baseUrl}/decks/${deckId}/cards`, {
     method: "POST",
     headers,
     body: JSON.stringify({ question, answer }),
